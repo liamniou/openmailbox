@@ -22,6 +22,7 @@ import {
 } from '@/features/mailboxes/mailboxPresentation';
 import { SearchResults } from '@/features/search/SearchResults';
 import { useSyncLabel } from '@/features/sync/useSyncLabel';
+import { inboxUnreadCount } from '@/services/notifications';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { useSyncStore } from '@/stores/syncStore';
 import { accountColor } from '@/theme';
@@ -163,8 +164,9 @@ export default function MailboxesScreen() {
     for (const mailbox of mailboxes) grouped.set(mailbox.accountId, [...(grouped.get(mailbox.accountId) ?? []), mailbox]);
     return grouped;
   }, [mailboxes]);
+  const hiddenAccountIds = useSettingsStore((state) => state.hiddenAccountIds);
   const inboxes = mailboxes.filter((mailbox) => mailbox.role === MailboxRole.Inbox);
-  const unifiedUnread = inboxes.reduce((total, inbox) => total + inbox.unreadCount, 0);
+  const unifiedUnread = inboxUnreadCount(mailboxes, hiddenAccountIds);
 
   useEffect(() => {
     if (accounts.length > 0 && !unifiedInboxOpened) {

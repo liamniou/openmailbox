@@ -99,7 +99,9 @@
     "syncNow": "Relever les messages",
     "serverSettings": "Réglages des serveurs",
     "unchanged": "Inchangé",
-    "saveServers": "Enregistrer"
+    "saveServers": "Enregistrer",
+    "showInAllInboxes": "Afficher dans Toutes les boîtes",
+    "showInAllInboxesHint": "Désactivé, le courrier de ce compte n'apparaît que dans ses propres dossiers et ne compte pas dans la pastille."
   },
   "categories": {
     "all": "Tous les e-mails",

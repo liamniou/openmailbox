@@ -55,6 +55,7 @@ describe('notifications', () => {
       makeMailbox({ id: 'junk', role: MailboxRole.Junk, unreadCount: 9 }),
     ];
     expect(inboxUnreadCount(mailboxes)).toBe(7);
+    expect(inboxUnreadCount(mailboxes, ['account-2'])).toBe(3);
     await updateBadge(7);
     expect(Notifications.setBadgeCountAsync).toHaveBeenCalledWith(7);
   });

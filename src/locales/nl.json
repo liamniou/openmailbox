@@ -99,7 +99,9 @@
     "syncNow": "Haal nieuwe e-mail op",
     "serverSettings": "Serverinstellingen",
     "unchanged": "Ongewijzigd",
-    "saveServers": "Bewaar"
+    "saveServers": "Bewaar",
+    "showInAllInboxes": "Tonen in Alle inboxen",
+    "showInAllInboxesHint": "Uit: de mail van dit account staat alleen in zijn eigen mappen en telt niet mee in de badge."
   },
   "categories": {
     "all": "Alle mail",

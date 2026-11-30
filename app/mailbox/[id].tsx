@@ -27,7 +27,7 @@ import { ThreadPreview } from '@/features/threads/components/ThreadPreview';
 import { SelectionToolbar, useSelectionActions, type MarkAction } from '@/features/threads/components/SelectionToolbar';
 import { THREAD_ACTION_PRESENTATION } from '@/features/threads/threadActions';
 import { FilterPill } from '@/features/threads/components/FilterPill';
-import { coreFilter, filterSummary } from '@/features/threads/threadFilter';
+import { coreFilter, unifiedAccountIds, filterSummary } from '@/features/threads/threadFilter';
 import { useThreadActions } from '@/features/threads/useThreadActions';
 import { everySelected, useThreadSelection } from '@/features/threads/useThreadSelection';
 import { accountColor } from '@/theme';
@@ -85,11 +85,13 @@ export default function MailboxScreen() {
   const filterEnabled = useSettingsStore((state) => state.filterEnabled);
   const setFilterEnabled = useSettingsStore((state) => state.setFilterEnabled);
   const filterCriteria = useSettingsStore((state) => state.filterCriteria);
+  const hiddenAccountIds = useSettingsStore((state) => state.hiddenAccountIds);
   const today = new Date().toDateString();
-  const filter = useMemo(
-    () => (filterEnabled ? coreFilter(filterCriteria, accounts.map((candidate) => candidate.id), unified, new Date()) : EMPTY_THREAD_FILTER),
-    [filterEnabled, filterCriteria, accounts, unified, today],
-  );
+  const filter = useMemo(() => {
+    const ids = accounts.map((candidate) => candidate.id);
+    if (filterEnabled) return coreFilter(filterCriteria, ids, unified, new Date(), hiddenAccountIds);
+    return unified ? { ...EMPTY_THREAD_FILTER, accountIds: unifiedAccountIds(ids, hiddenAccountIds) } : EMPTY_THREAD_FILTER;
+  }, [filterEnabled, filterCriteria, accounts, unified, today, hiddenAccountIds]);
   const filterKey = JSON.stringify(filter);
   const kept = useRef({ filterKey, threadIds: [] as string[] });
   const summary = filterSummary(filterCriteria, t);
@@ -126,12 +128,22 @@ export default function MailboxScreen() {
 
   const account = accounts.find((candidate) => candidate.id === mailbox?.accountId);
   const accountIds = useMemo(
-    () => (unified ? accounts.map((candidate) => candidate.id) : account ? [account.id] : []),
-    [unified, accounts, account],
+    () =>
+      unified
+        ? accounts.map((candidate) => candidate.id).filter((candidateId) => !hiddenAccountIds.includes(candidateId))
+        : account
+          ? [account.id]
+          : [],
+    [unified, accounts, account, hiddenAccountIds],
   );
   const scopedMailboxes = useMemo(
-    () => (unified ? mailboxes.filter((candidate) => candidate.role === MailboxRole.Inbox) : mailbox ? [mailbox] : []),
-    [unified, mailboxes, mailbox],
+    () =>
+      unified
+        ? mailboxes.filter((candidate) => candidate.role === MailboxRole.Inbox && !hiddenAccountIds.includes(candidate.accountId))
+        : mailbox
+          ? [mailbox]
+          : [],
+    [unified, mailboxes, mailbox, hiddenAccountIds],
   );
   const unreadCount = scopedMailboxes.reduce((total, candidate) => total + candidate.unreadCount, 0);
   const syncLabel = useSyncLabel(accountIds);

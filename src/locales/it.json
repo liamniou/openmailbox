@@ -99,7 +99,9 @@
     "syncNow": "Controlla nuova posta",
     "serverSettings": "Impostazioni server",
     "unchanged": "Invariata",
-    "saveServers": "Salva"
+    "saveServers": "Salva",
+    "showInAllInboxes": "Mostra in Tutte le caselle",
+    "showInAllInboxesHint": "Se disattivato, la posta di questo account compare solo nelle sue cartelle e non conta nel badge."
   },
   "categories": {
     "all": "Tutta la posta",

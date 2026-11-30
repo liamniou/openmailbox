@@ -99,7 +99,9 @@
     "syncNow": "Buscar correo nuevo",
     "serverSettings": "Ajustes del servidor",
     "unchanged": "Sin cambios",
-    "saveServers": "Guardar"
+    "saveServers": "Guardar",
+    "showInAllInboxes": "Mostrar en Todas las bandejas",
+    "showInAllInboxesHint": "Si está desactivado, el correo de esta cuenta solo aparece en sus propias carpetas y no cuenta en el globo."
   },
   "categories": {
     "all": "Todo el correo",

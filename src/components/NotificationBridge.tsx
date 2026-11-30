@@ -12,7 +12,8 @@ Notifications.setNotificationHandler({
 });
 
 export function NotificationBridge() {
-  const unread = inboxUnreadCount(useMailboxes());
+  const hiddenAccountIds = useSettingsStore((state) => state.hiddenAccountIds);
+  const unread = inboxUnreadCount(useMailboxes(), hiddenAccountIds);
   const hasAccount = useAccounts().length > 0;
   const notificationsEnabled = useSettingsStore((state) => state.notificationsEnabled);
 

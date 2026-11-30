@@ -1,5 +1,5 @@
 import { EMPTY_THREAD_FILTER } from '@/core/hooks';
-import { coreFilter, DEFAULT_FILTER_CRITERIA, filterSummary, type FilterCriteria } from '@/features/threads/threadFilter';
+import { coreFilter, DEFAULT_FILTER_CRITERIA, filterSummary, NO_ACCOUNT, unifiedAccountIds, type FilterCriteria } from '@/features/threads/threadFilter';
 import i18n from '@/utils/i18n';
 
 const NONE: FilterCriteria = { ...DEFAULT_FILTER_CRITERIA, unread: false };
@@ -39,6 +39,17 @@ describe('thread filter', () => {
     expect(coreFilter(criteria, ['a', 'b'], true, AFTERNOON).accountIds).toEqual(['a']);
     expect(coreFilter(criteria, ['a', 'b'], false, AFTERNOON).accountIds).toEqual([]);
     expect(coreFilter({ ...NONE, excludedAccountIds: ['a'] }, ['a'], true, AFTERNOON).accountIds).toEqual([]);
+  });
+
+  it('keeps accounts hidden from All Inboxes out of it, filter or not', () => {
+    expect(unifiedAccountIds(['a', 'b'], [])).toEqual([]);
+    expect(unifiedAccountIds(['a', 'b'], ['gone'])).toEqual([]);
+    expect(unifiedAccountIds(['a', 'b'], ['b'])).toEqual(['a']);
+    // An empty list would mean every account to the core.
+    expect(unifiedAccountIds(['a'], ['a'])).toEqual([NO_ACCOUNT]);
+    expect(coreFilter(NONE, ['a', 'b', 'c'], true, AFTERNOON, ['b']).accountIds).toEqual(['a', 'c']);
+    expect(coreFilter({ ...NONE, excludedAccountIds: ['a'] }, ['a', 'b', 'c'], true, AFTERNOON, ['b']).accountIds).toEqual(['c']);
+    expect(coreFilter(NONE, ['a', 'b'], false, AFTERNOON, ['b']).accountIds).toEqual([]);
   });
 
   it('sums up the criteria in sheet order', () => {

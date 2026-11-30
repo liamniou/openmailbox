@@ -212,4 +212,20 @@ describe('account settings', () => {
     expect(useSettingsStore.getState().silencedAccountIds).not.toContain('account-1');
     expect(useSettingsStore.getState().accountNames['account-1']).toBeUndefined();
   });
+
+  it('keeps the account out of All Inboxes, but never the last one shown', () => {
+    const toggle = () => screen.getByRole('switch', { name: 'Show in All Inboxes' });
+    useSettingsStore.setState({ hiddenAccountIds: [] });
+    renderWithProviders(<AccountSettingsScreen />);
+    expect(screen.queryByRole('switch', { name: 'Show in All Inboxes' })).toBeNull();
+
+    queryClient.setQueryData(queryKeys.accounts, [makeAccount(), makeAccount({ id: 'account-2', email: 'bob@example.org' })]);
+    renderWithProviders(<AccountSettingsScreen />);
+    fireEvent(toggle(), 'valueChange', false);
+    expect(useSettingsStore.getState().hiddenAccountIds).toEqual(['account-1']);
+
+    act(() => useSettingsStore.setState({ hiddenAccountIds: ['account-2'] }));
+    expect(toggle()).toHaveProp('value', true);
+    expect(toggle()).toBeDisabled();
+  });
 });

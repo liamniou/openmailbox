@@ -10,9 +10,10 @@ const SUMMARY_THRESHOLD = 3;
 
 type NotificationData = { threadId?: string; mailboxId?: string };
 
-export function inboxUnreadCount(mailboxes: Mailbox[]): number {
+/** Unread mail in the inboxes All Inboxes shows: not those of accounts kept out of it. */
+export function inboxUnreadCount(mailboxes: Mailbox[], hiddenAccountIds: string[] = []): number {
   return mailboxes
-    .filter((mailbox) => mailbox.role === MailboxRole.Inbox)
+    .filter((mailbox) => mailbox.role === MailboxRole.Inbox && !hiddenAccountIds.includes(mailbox.accountId))
     .reduce((total, mailbox) => total + mailbox.unreadCount, 0);
 }
 

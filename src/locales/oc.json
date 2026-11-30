@@ -99,7 +99,9 @@
     "syncNow": "Relevar los messatges",
     "serverSettings": "Paramètres dels servidors",
     "unchanged": "Sens cambiament",
-    "saveServers": "Enregistrar"
+    "saveServers": "Enregistrar",
+    "showInAllInboxes": "Afichar dins Totas las bóstias",
+    "showInAllInboxesHint": "Desactivat, lo corrièr d'aqueste compte apareis pas que dins sos dorsièrs e compta pas dins la pastilha."
   },
   "categories": {
     "all": "Totes los corrièrs",

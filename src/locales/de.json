@@ -99,7 +99,9 @@
     "syncNow": "Neue E-Mails abrufen",
     "serverSettings": "Servereinstellungen",
     "unchanged": "Unverändert",
-    "saveServers": "Sichern"
+    "saveServers": "Sichern",
+    "showInAllInboxes": "In „Alle Eingänge“ zeigen",
+    "showInAllInboxesHint": "Wenn aus, erscheint die Post dieses Kontos nur in seinen eigenen Ordnern und zählt nicht zum Kennzeichen."
   },
   "categories": {
     "all": "Alle E-Mails",

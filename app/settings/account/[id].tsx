@@ -20,7 +20,7 @@ import { SignatureSection } from '@/features/signatures/SignatureSection';
 import { useSyncFailureMessage, useSyncLabel } from '@/features/sync/useSyncLabel';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { useSyncStore } from '@/stores/syncStore';
-import { FormField, FormSection, ListRow, Typography } from '@/ui/components';
+import { FormField, FormSection, ListRow, Toggle, Typography } from '@/ui/components';
 import { goBack } from '@/utils/navigation';
 
 const NO_SIGNATURE = { html: '', text: '' };
@@ -34,7 +34,12 @@ export default function AccountSettingsScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
-  const account = useAccounts().find((candidate) => candidate.id === id);
+  const accounts = useAccounts();
+  const account = accounts.find((candidate) => candidate.id === id);
+  const hiddenAccountIds = useSettingsStore((state) => state.hiddenAccountIds);
+  const setAccountHidden = useSettingsStore((state) => state.setAccountHidden);
+  const hidden = hiddenAccountIds.includes(id);
+  const shownAccounts = accounts.filter((candidate) => !hiddenAccountIds.includes(candidate.id)).length;
   const authRequired = useSyncStore((state) => state.authRequired[id] === true);
   const syncLabel = useSyncLabel([id]);
   const syncFailure = useSyncFailureMessage(id);
@@ -129,6 +134,24 @@ export default function AccountSettingsScreen() {
           onPress={() => mailCore().syncNow(account.id)}
         />
       </FormSection>
+
+      {accounts.length > 1 ? (
+        <FormSection footer={t('accounts.showInAllInboxesHint')}>
+          <ListRow
+            title={t('accounts.showInAllInboxes')}
+            trailing={
+              <Toggle
+                value={!hidden}
+                // The last account shown cannot leave All Inboxes empty.
+                disabled={!hidden && shownAccounts <= 1}
+                accessibilityState={{ disabled: !hidden && shownAccounts <= 1 }}
+                onValueChange={(shown) => setAccountHidden(account.id, !shown)}
+                accessibilityLabel={t('accounts.showInAllInboxes')}
+              />
+            }
+          />
+        </FormSection>
+      ) : null}
 
       <View style={styles.group}>
         <FormSection title={t('accounts.servers')} footer={serversFooter}>

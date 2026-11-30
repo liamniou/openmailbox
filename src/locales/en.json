@@ -99,7 +99,9 @@
     "syncNow": "Check for New Mail",
     "serverSettings": "Server Settings",
     "unchanged": "Unchanged",
-    "saveServers": "Save"
+    "saveServers": "Save",
+    "showInAllInboxes": "Show in All Inboxes",
+    "showInAllInboxesHint": "When off, this account's mail only shows in its own folders, and its unread mail is left out of the badge."
   },
   "categories": {
     "all": "All Mail",

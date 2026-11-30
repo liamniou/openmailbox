@@ -99,7 +99,9 @@
     "syncNow": "Verificar correio novo",
     "serverSettings": "Definições do servidor",
     "unchanged": "Inalterada",
-    "saveServers": "Guardar"
+    "saveServers": "Guardar",
+    "showInAllInboxes": "Mostrar em Todas as caixas",
+    "showInAllInboxesHint": "Desativado, o correio desta conta só aparece nas suas pastas e não conta no indicador."
   },
   "categories": {
     "all": "Todos os e-mails",

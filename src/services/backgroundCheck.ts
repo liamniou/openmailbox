@@ -16,9 +16,9 @@ export async function runBackgroundCheck(): Promise<'newData' | 'noData' | 'fail
   try {
     await boot();
     const messages = await mailCore().checkNewMail(CHECK_BUDGET_MS);
-    const { notificationsEnabled, silencedAccountIds } = useSettingsStore.getState();
+    const { notificationsEnabled, silencedAccountIds, hiddenAccountIds } = useSettingsStore.getState();
     if (notificationsEnabled && AppState.currentState !== 'active') await notifyNewMessages(messages, { silencedAccountIds });
-    await updateBadge(inboxUnreadCount(await mailCore().listMailboxes(undefined)));
+    await updateBadge(inboxUnreadCount(await mailCore().listMailboxes(undefined), hiddenAccountIds));
     return messages.length > 0 ? 'newData' : 'noData';
   } catch {
     return 'failed';
