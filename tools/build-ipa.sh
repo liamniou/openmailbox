@@ -8,6 +8,8 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+# rustup installs into ~/.cargo/bin, which a fresh shell may not have on its PATH.
+export PATH="$HOME/.cargo/bin:$PATH"
 cd "$root"
 build_number="${1:-$(git rev-list --count HEAD)}"
 out="$root/build/ios"
@@ -30,7 +32,11 @@ rm -rf "$out" && mkdir -p "$out"
 xcodebuild -workspace "$workspace" -scheme "$scheme" -configuration Release \
   -destination 'generic/platform=iOS' -archivePath "$out/$scheme.xcarchive" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-  archive | tail -5
+  archive > "$out/xcodebuild.log" 2>&1 || {
+    grep -E 'error:|ARCHIVE FAILED' "$out/xcodebuild.log" | tail -30 >&2
+    echo "The archive failed; full log in $out/xcodebuild.log" >&2
+    exit 1
+  }
 
 app="$(ls -d "$out/$scheme.xcarchive/Products/Applications/"*.app | head -1)"
 # The app and its extensions carry the same build number.
