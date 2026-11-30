@@ -32,6 +32,13 @@ describe('ThreadRow', () => {
     expect(screen.queryByText('Claire Dubois')).toBeNull();
   });
 
+  it("washes the row in its account's color only when asked, in All Inboxes", () => {
+    const { rerender } = renderWithProviders(<ThreadRow thread={makeThread()} onOpen={jest.fn()} accountAccent="#109be6" />);
+    expect(screen.getByTestId('account-tint')).toHaveStyle({ backgroundColor: '#109be614' });
+    rerender(<ThreadRow thread={makeThread()} onOpen={jest.fn()} />);
+    expect(screen.queryByTestId('account-tint')).toBeNull();
+  });
+
   it('says when a draft has no recipient yet', () => {
     const latest = makeEmail({ to: [], cc: [] });
     renderWithProviders(<ThreadRow thread={makeThread({ latest })} onOpen={jest.fn()} showRecipients />);

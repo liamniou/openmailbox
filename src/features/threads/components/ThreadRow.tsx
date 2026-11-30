@@ -13,6 +13,7 @@ import { haptic, ImpactFeedbackStyle } from '@/utils/haptics';
 
 interface ThreadRowProps {
   thread: ThreadSummary;
+  /** The account's color, washed over the row in All Inboxes to tell accounts apart. */
   accountAccent?: string;
   onOpen: (thread: ThreadSummary) => void;
   onLongPress?: (thread: ThreadSummary) => void;
@@ -21,7 +22,7 @@ interface ThreadRowProps {
 }
 
 function ThreadRowImpl({ thread, accountAccent, onOpen, onLongPress, selected, showRecipients }: ThreadRowProps) {
-  const { colors } = useTheme();
+  const { colors, dark } = useTheme();
   const { t } = useTranslation();
   const recipients = [...thread.latest.to, ...thread.latest.cc];
   const sender = showRecipients ? recipients[0] : thread.latest.from[0];
@@ -46,6 +47,10 @@ function ThreadRowImpl({ thread, accountAccent, onOpen, onLongPress, selected, s
       delayLongPress={350}
       style={({ pressed }) => [styles.row, { backgroundColor: pressed ? colors.pressed : colors.background }]}
     >
+      {/* Over an opaque row, so swipe actions behind it never show through. */}
+      {accountAccent ? (
+        <View testID="account-tint" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: `${accountAccent}${dark ? '29' : '14'}` }]} />
+      ) : null}
       {selected !== undefined ? (
         <View style={styles.checkbox}>
           <Checkbox checked={selected} onPress={() => onOpen(thread)} accessibilityLabel={senderName} />
@@ -61,7 +66,6 @@ function ThreadRowImpl({ thread, accountAccent, onOpen, onLongPress, selected, s
       <ContactAvatar email={showRecipients ? sender?.email : (thread.latest.originalSender ?? sender?.email)} name={senderName} size={40} />
       <View style={[styles.content, { borderBottomColor: colors.border }]}>
         <View style={styles.line}>
-          {accountAccent ? <View style={[styles.accountDot, { backgroundColor: accountAccent }]} /> : null}
           <View style={styles.senderLine}>
             <Typography numberOfLines={1} style={[styles.sender, { color: colors.text, fontWeight: unread ? '700' : '600' }]}>
               {senderName}
@@ -97,7 +101,6 @@ const styles = StyleSheet.create({
   unreadDot: { width: 9, height: 9, borderRadius: 4.5 },
   content: { flex: 1, marginLeft: 10, paddingRight: 16, paddingBottom: 12, gap: 1, borderBottomWidth: StyleSheet.hairlineWidth },
   line: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  accountDot: { width: 7, height: 7, borderRadius: 3.5 },
   senderLine: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   sender: { flexShrink: 1, fontSize: 16, lineHeight: 21 },
   count: { fontSize: 14, fontWeight: '400' },
