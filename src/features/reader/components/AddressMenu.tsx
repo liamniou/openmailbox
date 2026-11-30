@@ -1,15 +1,18 @@
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useRouter, useTheme } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Search, SquarePen, UserRound } from 'lucide-react-native';
+import { Ban, Search, SquarePen, UserRound } from 'lucide-react-native';
 import { Button, Host, Menu, Section } from '@expo/ui/swift-ui';
 
+import { useAccounts } from '@/core/hooks';
+import { blockSender, canBlock, unblockSender } from '@/features/blocking/blockedSenders';
 import { showContactCard as presentContactCard } from '@/services/contacts';
+import { normalizeSender, useSettingsStore } from '@/stores/settingsStore';
 import { Select, Typography } from '@/ui/components';
 import { NATIVE_CHROME } from '@/ui/nativeChrome';
 import { displayName, formatAddress, type MailAddress } from '@/utils/addresses';
 
-type AddressAction = 'compose' | 'search' | 'contact';
+type AddressAction = 'compose' | 'search' | 'contact' | 'block';
 
 export function AddressMenu({ address }: { address: MailAddress }) {
   const { t } = useTranslation();
@@ -21,6 +24,17 @@ export function AddressMenu({ address }: { address: MailAddress }) {
   const searchMessages = () => router.push({ pathname: '/search', params: { query: name } });
   const showContactCard = () => presentContactCard(address).catch(() => undefined);
   const searchLabel = t('reader.searchFor', { name });
+  const ownAddresses = useAccounts().map((account) => account.email);
+  const blockable = canBlock(address.email, ownAddresses);
+  const blocked = useSettingsStore((state) => state.blockedSenders.includes(normalizeSender(address.email)));
+  const blockLabel = blocked ? t('reader.unblockSender') : t('reader.blockSender');
+  const toggleBlock = () => {
+    if (blocked) return unblockSender(address.email);
+    Alert.alert(t('reader.blockConfirmTitle', { address: address.email }), t('reader.blockConfirmMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('reader.blockSender'), style: 'destructive', onPress: () => void blockSender(address.email).catch(() => undefined) },
+    ]);
+  };
 
   if (!NATIVE_CHROME) {
     const icon = (Icon: typeof SquarePen) => (size: number) => (
@@ -43,11 +57,13 @@ export function AddressMenu({ address }: { address: MailAddress }) {
           { value: 'compose', label: t('compose.newMessage'), leading: icon(SquarePen) },
           { value: 'search', label: searchLabel, leading: icon(Search) },
           { value: 'contact', label: t('reader.contactCard'), leading: icon(UserRound) },
+          ...(blockable ? [{ value: 'block' as const, label: blockLabel, leading: icon(Ban) }] : []),
         ]}
         onChange={(action) => {
           if (action === 'compose') newMessage();
           else if (action === 'search') searchMessages();
           else if (action === 'contact') showContactCard();
+          else if (action === 'block') toggleBlock();
         }}
       />
     );
@@ -61,6 +77,11 @@ export function AddressMenu({ address }: { address: MailAddress }) {
           <Button systemImage="magnifyingglass" label={searchLabel} onPress={searchMessages} />
           <Button systemImage="person.crop.circle" label={t('reader.contactCard')} onPress={showContactCard} />
         </Section>
+        {blockable ? (
+          <Section>
+            <Button systemImage="hand.raised" label={blockLabel} role={blocked ? 'default' : 'destructive'} onPress={toggleBlock} />
+          </Section>
+        ) : null}
       </Menu>
     </Host>
   );

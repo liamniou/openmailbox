@@ -283,7 +283,11 @@
     "unsubscribe": "Abmelden",
     "unsubscribeMessage": "Der Absender der Liste wird gebeten, diese Nachrichten nicht mehr zu senden.",
     "unsubscribeTitle": "Von dieser Liste abmelden?",
-    "unsubscribed": "Von dieser Liste abgemeldet."
+    "unsubscribed": "Von dieser Liste abgemeldet.",
+    "blockSender": "Absender blockieren",
+    "unblockSender": "Absender freigeben",
+    "blockConfirmTitle": "{{address}} blockieren?",
+    "blockConfirmMessage": "Ihre Post auf diesem Gerät wandert jetzt in den Papierkorb, neue Post sobald sie ankommt. Die Liste der blockierten Absender bleibt auf diesem Gerät."
   },
   "search": {
     "allMailboxes": "Alle Postfächer",
@@ -335,7 +339,11 @@
       "24h": "24 Stunden",
       "system": "Automatisch"
     },
-    "title": "Einstellungen"
+    "title": "Einstellungen",
+    "blockedSenders": "Blockierte Absender",
+    "blockedSendersHint": "Post dieser Absender kommt in den Papierkorb. Tippe auf einen, um ihn freizugeben; was schon im Papierkorb liegt, bleibt dort.",
+    "noBlockedSenders": "Keine blockierten Absender. Blockiere einen über das Menü seiner Adresse in einer Nachricht.",
+    "unblockConfirm": "{{address}} freigeben?"
   },
   "signature": {
     "bold": "Fett",

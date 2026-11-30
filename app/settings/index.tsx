@@ -1,6 +1,6 @@
 import { useRouter, useTheme } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Accessibility, AtSign, Bell, BookOpen, Info, Palette, TriangleAlert } from 'lucide-react-native';
+import { Accessibility, AtSign, Ban, Bell, BookOpen, Info, Palette, TriangleAlert } from 'lucide-react-native';
 
 import { useAccounts } from '@/core/hooks';
 import { SettingsPage } from '@/features/settings/components/SettingsPage';
@@ -16,6 +16,7 @@ export default function SettingsScreen() {
   const accounts = useAccounts();
   const authRequired = useSyncStore((state) => accounts.some((account) => state.authRequired[account.id]));
   const language = useSettingsStore((state) => state.language);
+  const blockedCount = useSettingsStore((state) => state.blockedSenders.length);
 
   return (
     <SettingsPage title={t('settings.title')}>
@@ -33,6 +34,12 @@ export default function SettingsScreen() {
           onPress={() => router.push('/settings/notifications')}
         />
         <ListRow title={t('settings.reading')} leading={<BookOpen size={22} color={colors.primary} />} onPress={() => router.push('/settings/reading')} />
+        <ListRow
+          title={t('settings.blockedSenders')}
+          detail={blockedCount > 0 ? blockedCount : undefined}
+          leading={<Ban size={22} color={colors.primary} />}
+          onPress={() => router.push('/settings/blocked')}
+        />
       </FormSection>
 
       <FormSection title={t('settings.general')}>

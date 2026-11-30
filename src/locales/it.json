@@ -283,7 +283,11 @@
     "unsubscribe": "Annulla iscrizione",
     "unsubscribeMessage": "Il mittente della lista viene invitato a non inviare più questi messaggi.",
     "unsubscribeTitle": "Annullare l'iscrizione a questa lista?",
-    "unsubscribed": "Iscrizione a questa lista annullata."
+    "unsubscribed": "Iscrizione a questa lista annullata.",
+    "blockSender": "Blocca mittente",
+    "unblockSender": "Sblocca mittente",
+    "blockConfirmTitle": "Bloccare {{address}}?",
+    "blockConfirmMessage": "La sua posta su questo dispositivo va ora nel Cestino, e quella nuova appena arriva. L'elenco dei mittenti bloccati resta su questo dispositivo."
   },
   "search": {
     "allMailboxes": "Tutte le caselle",
@@ -335,7 +339,11 @@
       "24h": "24 ore",
       "system": "Automatico"
     },
-    "title": "Impostazioni"
+    "title": "Impostazioni",
+    "blockedSenders": "Mittenti bloccati",
+    "blockedSendersHint": "La posta di questi mittenti va nel Cestino. Tocca un mittente per sbloccarlo; ciò che è già nel Cestino ci resta.",
+    "noBlockedSenders": "Nessun mittente bloccato. Bloccane uno dal menu del suo indirizzo in un messaggio.",
+    "unblockConfirm": "Sbloccare {{address}}?"
   },
   "signature": {
     "bold": "Grassetto",

@@ -283,7 +283,11 @@
     "unsubscribe": "Se desabonar",
     "unsubscribeMessage": "Lo mandaire de la lista es pregat de pas pus mandar aqueles messatges.",
     "unsubscribeTitle": "Se desabonar d'aquesta lista ?",
-    "unsubscribed": "Desabonat d'aquesta lista."
+    "unsubscribed": "Desabonat d'aquesta lista.",
+    "blockSender": "Blocar lo mandaire",
+    "unblockSender": "Desblocar lo mandaire",
+    "blockConfirmTitle": "Blocar {{address}} ?",
+    "blockConfirmMessage": "Son corrièr sus aqueste aparelh part ara a l'escobilhièr, e lo novèl tre qu'arriba. La lista dels mandaires blocats demòra sus aqueste aparelh."
   },
   "search": {
     "allMailboxes": "Totas las bóstias",
@@ -335,7 +339,11 @@
       "24h": "24 oras",
       "system": "Automatic"
     },
-    "title": "Paramètres"
+    "title": "Paramètres",
+    "blockedSenders": "Mandaires blocats",
+    "blockedSendersHint": "Lo corrièr d'aquestes mandaires va a l'escobilhièr. Tocatz-ne un per lo desblocar ; çò qu'es ja a l'escobilhièr i demòra.",
+    "noBlockedSenders": "Cap de mandaire blocat. Blocatz-ne un dempuèi lo menú de son adreça dins un messatge.",
+    "unblockConfirm": "Desblocar {{address}} ?"
   },
   "signature": {
     "bold": "Gras",

@@ -283,7 +283,11 @@
     "unsubscribe": "Unsubscribe",
     "unsubscribeMessage": "The list's sender is asked to stop sending these messages.",
     "unsubscribeTitle": "Unsubscribe from this list?",
-    "unsubscribed": "Unsubscribed from this list."
+    "unsubscribed": "Unsubscribed from this list.",
+    "blockSender": "Block Sender",
+    "unblockSender": "Unblock Sender",
+    "blockConfirmTitle": "Block {{address}}?",
+    "blockConfirmMessage": "Their mail on this device moves to Trash now, and their new mail as it arrives. The list of blocked senders stays on this device."
   },
   "search": {
     "allMailboxes": "All Mailboxes",
@@ -335,7 +339,11 @@
       "24h": "24-Hour",
       "system": "Automatic"
     },
-    "title": "Settings"
+    "title": "Settings",
+    "blockedSenders": "Blocked Senders",
+    "blockedSendersHint": "Mail from these senders goes to Trash. Tap one to unblock it; what is already in Trash stays there.",
+    "noBlockedSenders": "No blocked senders. Block one from the menu of their address in a message.",
+    "unblockConfirm": "Unblock {{address}}?"
   },
   "signature": {
     "bold": "Bold",

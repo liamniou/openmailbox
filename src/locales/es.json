@@ -283,7 +283,11 @@
     "unsubscribe": "Darse de baja",
     "unsubscribeMessage": "Se pide al remitente de la lista que deje de enviar estos mensajes.",
     "unsubscribeTitle": "¿Darse de baja de esta lista?",
-    "unsubscribed": "Te has dado de baja de esta lista."
+    "unsubscribed": "Te has dado de baja de esta lista.",
+    "blockSender": "Bloquear remitente",
+    "unblockSender": "Desbloquear remitente",
+    "blockConfirmTitle": "¿Bloquear a {{address}}?",
+    "blockConfirmMessage": "Su correo en este dispositivo pasa ahora a la Papelera, y el nuevo en cuanto llega. La lista de remitentes bloqueados se queda en este dispositivo."
   },
   "search": {
     "allMailboxes": "Todos los buzones",
@@ -335,7 +339,11 @@
       "24h": "24 horas",
       "system": "Automático"
     },
-    "title": "Ajustes"
+    "title": "Ajustes",
+    "blockedSenders": "Remitentes bloqueados",
+    "blockedSendersHint": "El correo de estos remitentes va a la Papelera. Toca uno para desbloquearlo; lo que ya está en la Papelera se queda allí.",
+    "noBlockedSenders": "Ningún remitente bloqueado. Bloquea uno desde el menú de su dirección en un mensaje.",
+    "unblockConfirm": "¿Desbloquear a {{address}}?"
   },
   "signature": {
     "bold": "Negrita",

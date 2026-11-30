@@ -283,7 +283,11 @@
     "unsubscribe": "Cancelar subscrição",
     "unsubscribeMessage": "O remetente da lista é solicitado a deixar de enviar estas mensagens.",
     "unsubscribeTitle": "Cancelar a subscrição desta lista?",
-    "unsubscribed": "Subscrição desta lista cancelada."
+    "unsubscribed": "Subscrição desta lista cancelada.",
+    "blockSender": "Bloquear remetente",
+    "unblockSender": "Desbloquear remetente",
+    "blockConfirmTitle": "Bloquear {{address}}?",
+    "blockConfirmMessage": "O correio dele neste dispositivo vai agora para o Lixo, e o novo assim que chegar. A lista de remetentes bloqueados fica neste dispositivo."
   },
   "search": {
     "allMailboxes": "Todas as caixas",
@@ -335,7 +339,11 @@
       "24h": "24 horas",
       "system": "Automático"
     },
-    "title": "Definições"
+    "title": "Definições",
+    "blockedSenders": "Remetentes bloqueados",
+    "blockedSendersHint": "O correio destes remetentes vai para o Lixo. Toque num para o desbloquear; o que já está no Lixo fica lá.",
+    "noBlockedSenders": "Nenhum remetente bloqueado. Bloqueie um no menu do endereço numa mensagem.",
+    "unblockConfirm": "Desbloquear {{address}}?"
   },
   "signature": {
     "bold": "Negrito",

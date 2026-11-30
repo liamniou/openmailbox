@@ -283,7 +283,11 @@
     "unsubscribe": "Afmelden",
     "unsubscribeMessage": "De afzender van de lijst wordt gevraagd deze berichten niet meer te sturen.",
     "unsubscribeTitle": "Afmelden voor deze lijst?",
-    "unsubscribed": "Afgemeld voor deze lijst."
+    "unsubscribed": "Afgemeld voor deze lijst.",
+    "blockSender": "Afzender blokkeren",
+    "unblockSender": "Afzender deblokkeren",
+    "blockConfirmTitle": "{{address}} blokkeren?",
+    "blockConfirmMessage": "Hun mail op dit apparaat gaat nu naar de prullenbak, en nieuwe mail zodra die binnenkomt. De lijst met geblokkeerde afzenders blijft op dit apparaat."
   },
   "search": {
     "allMailboxes": "Alle postbussen",
@@ -335,7 +339,11 @@
       "24h": "24 uur",
       "system": "Automatisch"
     },
-    "title": "Instellingen"
+    "title": "Instellingen",
+    "blockedSenders": "Geblokkeerde afzenders",
+    "blockedSendersHint": "Mail van deze afzenders gaat naar de prullenbak. Tik op een afzender om te deblokkeren; wat al in de prullenbak staat, blijft daar.",
+    "noBlockedSenders": "Geen geblokkeerde afzenders. Blokkeer er een via het menu van het adres in een bericht.",
+    "unblockConfirm": "{{address}} deblokkeren?"
   },
   "signature": {
     "bold": "Vet",

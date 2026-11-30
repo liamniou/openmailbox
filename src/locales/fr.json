@@ -283,7 +283,11 @@
     "unsubscribe": "Se désabonner",
     "unsubscribeMessage": "L'expéditeur de la liste est prié de ne plus envoyer ces messages.",
     "unsubscribeTitle": "Se désabonner de cette liste ?",
-    "unsubscribed": "Désabonné de cette liste."
+    "unsubscribed": "Désabonné de cette liste.",
+    "blockSender": "Bloquer l'expéditeur",
+    "unblockSender": "Débloquer l'expéditeur",
+    "blockConfirmTitle": "Bloquer {{address}} ?",
+    "blockConfirmMessage": "Son courrier sur cet appareil part maintenant à la corbeille, et le nouveau dès son arrivée. La liste des expéditeurs bloqués reste sur cet appareil."
   },
   "search": {
     "allMailboxes": "Toutes les boîtes",
@@ -335,7 +339,11 @@
       "24h": "24 heures",
       "system": "Automatique"
     },
-    "title": "Réglages"
+    "title": "Réglages",
+    "blockedSenders": "Expéditeurs bloqués",
+    "blockedSendersHint": "Le courrier de ces expéditeurs va à la corbeille. Touchez-en un pour le débloquer ; ce qui est déjà à la corbeille y reste.",
+    "noBlockedSenders": "Aucun expéditeur bloqué. Bloquez-en un depuis le menu de son adresse dans un message.",
+    "unblockConfirm": "Débloquer {{address}} ?"
   },
   "signature": {
     "bold": "Gras",

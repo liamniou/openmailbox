@@ -13,7 +13,7 @@ function appIs(state: 'active' | 'background') {
 describe('background check', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    useSettingsStore.setState({ notificationsEnabled: true, silencedAccountIds: [] });
+    useSettingsStore.setState({ notificationsEnabled: true, silencedAccountIds: [], blockedSenders: [] });
     core.listAccounts.mockResolvedValue([]);
     core.listMailboxes.mockResolvedValue([makeMailbox({ unreadCount: 5 })]);
     appIs('background');
@@ -25,6 +25,13 @@ describe('background check', () => {
     expect(core.checkNewMail).toHaveBeenCalledWith(20_000);
     expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
     expect(Notifications.setBadgeCountAsync).toHaveBeenCalledWith(5);
+  });
+
+  it('does not notify mail from a blocked sender', async () => {
+    useSettingsStore.setState({ blockedSenders: ['spam@example.org'] });
+    core.checkNewMail.mockResolvedValue([{ mailboxId: 'mailbox-inbox', email: makeEmail({ from: [{ email: 'Spam@example.org' }] }) }]);
+    await runBackgroundCheck();
+    expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
   });
 
   it('keeps the badge current without posting anything when notifications are off', async () => {
