@@ -8,6 +8,9 @@ import i18n from '@/utils/i18n';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ ...jest.requireActual('expo-router'), router: { push: (href: unknown) => mockPush(href) } }));
+jest.mock('@/features/prefetch/imageCache', () => ({
+  withCachedImages: jest.fn(async (html: string) => html.replace('https://cdn.example/a.png', 'data:image/png;base64,AQID')),
+}));
 
 describe('HtmlBody links', () => {
   beforeAll(() => i18n.changeLanguage('en'));
@@ -49,5 +52,25 @@ describe('HtmlBody links', () => {
 
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/compose', params: { mailto: 'mailto:bob@example.com?subject=Hi' } });
     expect(alert).not.toHaveBeenCalled();
+  });
+});
+
+describe('HtmlBody images', () => {
+  it('shows the images downloaded in advance from disk, only when remote images are allowed', async () => {
+    const html = '<img src="https://cdn.example/a.png">';
+    const { rerender } = render(
+      <ThemeProvider value={lightTheme}>
+        <HtmlBody html={html} allowRemoteContent />
+      </ThemeProvider>,
+    );
+    fireEvent(screen.root, 'layout', { nativeEvent: { layout: { width: 320, height: 120 } } });
+    expect((await screen.findByTestId('web-view')).props.source.html).toContain('src="data:image/png;base64,AQID"');
+
+    rerender(
+      <ThemeProvider value={lightTheme}>
+        <HtmlBody html={html} allowRemoteContent={false} />
+      </ThemeProvider>,
+    );
+    expect(screen.getByTestId('web-view').props.source.html).toContain('src="https://cdn.example/a.png"');
   });
 });

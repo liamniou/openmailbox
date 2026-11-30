@@ -343,7 +343,9 @@
     "blockedSenders": "Remitentes bloqueados",
     "blockedSendersHint": "El correo de estos remitentes va a la Papelera. Toca uno para desbloquearlo; lo que ya está en la Papelera se queda allí.",
     "noBlockedSenders": "Ningún remitente bloqueado. Bloquea uno desde el menú de su dirección en un mensaje.",
-    "unblockConfirm": "¿Desbloquear a {{address}}?"
+    "unblockConfirm": "¿Desbloquear a {{address}}?",
+    "prefetchBodies": "Descargar mensajes por adelantado",
+    "prefetchBodiesHint": "Los mensajes más recientes y los de arriba de la lista se descargan en segundo plano y se abren al instante, sin marcarse como leídos. Con las imágenes remotas activadas, también se descargan sus imágenes por Wi-Fi y se guardan un mes, lo que indica a los remitentes que rastrean su correo que se abrió."
   },
   "signature": {
     "bold": "Negrita",

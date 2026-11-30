@@ -343,7 +343,9 @@
     "blockedSenders": "Geblokkeerde afzenders",
     "blockedSendersHint": "Mail van deze afzenders gaat naar de prullenbak. Tik op een afzender om te deblokkeren; wat al in de prullenbak staat, blijft daar.",
     "noBlockedSenders": "Geen geblokkeerde afzenders. Blokkeer er een via het menu van het adres in een bericht.",
-    "unblockConfirm": "{{address}} deblokkeren?"
+    "unblockConfirm": "{{address}} deblokkeren?",
+    "prefetchBodies": "Berichten vooraf downloaden",
+    "prefetchBodiesHint": "De nieuwste berichten en die bovenaan de lijst worden op de achtergrond gedownload en openen meteen, zonder als gelezen te worden gemarkeerd. Met externe afbeeldingen aan worden ook hun afbeeldingen via wifi gedownload en een maand bewaard; afzenders die hun mail volgen, zien ze dan als geopend."
   },
   "signature": {
     "bold": "Vet",

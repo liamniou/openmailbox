@@ -2,6 +2,7 @@ import { Alert } from 'react-native';
 import { CoreEvent, CoreEvent_Tags, SyncErrorKind, SyncStatus, type EventListener } from '@openmailbox/mail-core';
 
 import { sweepBlockedSenders } from '@/features/blocking/blockedSenders';
+import { scheduleNewMailPrefetch } from '@/features/prefetch/prefetcher';
 import { useSyncStore } from '@/stores/syncStore';
 import i18n from '@/utils/i18n';
 
@@ -26,6 +27,7 @@ export class CoreEventListener implements EventListener {
       case CoreEvent_Tags.MailboxesChanged:
         invalidateMailboxes(new Set(event.inner.mailboxIds));
         void sweepBlockedSenders();
+        scheduleNewMailPrefetch();
         break;
       case CoreEvent_Tags.AccountsChanged:
         queryClient.invalidateQueries({ queryKey: queryKeys.accounts });

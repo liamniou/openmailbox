@@ -25,6 +25,7 @@ import { SwipeableThreadRow } from '@/features/threads/components/SwipeableThrea
 import { ThreadActionSheet } from '@/features/threads/components/ThreadActionSheet';
 import { ThreadPreview } from '@/features/threads/components/ThreadPreview';
 import { SelectionToolbar, useSelectionActions, type MarkAction } from '@/features/threads/components/SelectionToolbar';
+import { LIST_CONVERSATIONS, prefetchConversations } from '@/features/prefetch/prefetcher';
 import { pinnedFirst, THREAD_ACTION_PRESENTATION } from '@/features/threads/threadActions';
 import { FilterPill } from '@/features/threads/components/FilterPill';
 import { coreFilter, unifiedAccountIds, filterSummary } from '@/features/threads/threadFilter';
@@ -226,6 +227,11 @@ export default function MailboxScreen() {
     .join(' · ');
   const pinnedThreadIds = useSettingsStore((state) => state.pinnedThreadIds);
   const data = useMemo(() => pinnedFirst(threads.data ?? [], pinnedThreadIds), [threads.data, pinnedThreadIds]);
+  const prefetchKey = threads.isPlaceholderData ? '' : data.slice(0, LIST_CONVERSATIONS).map((thread) => thread.key).join(',');
+  useEffect(() => {
+    if (prefetchKey) void prefetchConversations(data);
+    // The list's identity changes on every refresh; the conversations at its top do not.
+  }, [prefetchKey]);
   const allSelected = selection.active && everySelected(selection.selected, data);
   const toggleAll = () => {
     markKept(data.map((thread) => thread.threadId));

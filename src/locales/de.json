@@ -343,7 +343,9 @@
     "blockedSenders": "Blockierte Absender",
     "blockedSendersHint": "Post dieser Absender kommt in den Papierkorb. Tippe auf einen, um ihn freizugeben; was schon im Papierkorb liegt, bleibt dort.",
     "noBlockedSenders": "Keine blockierten Absender. Blockiere einen über das Menü seiner Adresse in einer Nachricht.",
-    "unblockConfirm": "{{address}} freigeben?"
+    "unblockConfirm": "{{address}} freigeben?",
+    "prefetchBodies": "Nachrichten vorab laden",
+    "prefetchBodiesHint": "Die neuesten Nachrichten und die oben in der Liste werden im Hintergrund geladen und öffnen sich sofort, ohne als gelesen markiert zu werden. Mit entfernten Bildern werden auch deren Bilder über WLAN geladen und einen Monat behalten; Absender, die ihre Post verfolgen, sehen sie dann als geöffnet."
   },
   "signature": {
     "bold": "Fett",

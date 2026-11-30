@@ -343,7 +343,9 @@
     "blockedSenders": "Expéditeurs bloqués",
     "blockedSendersHint": "Le courrier de ces expéditeurs va à la corbeille. Touchez-en un pour le débloquer ; ce qui est déjà à la corbeille y reste.",
     "noBlockedSenders": "Aucun expéditeur bloqué. Bloquez-en un depuis le menu de son adresse dans un message.",
-    "unblockConfirm": "Débloquer {{address}} ?"
+    "unblockConfirm": "Débloquer {{address}} ?",
+    "prefetchBodies": "Télécharger les messages à l'avance",
+    "prefetchBodiesHint": "Les messages les plus récents et ceux du haut de la liste sont téléchargés en arrière-plan et s'ouvrent aussitôt, sans être marqués comme lus. Avec les images distantes, leurs images sont aussi téléchargées en Wi-Fi et gardées un mois, ce qui indique aux expéditeurs qui suivent leurs envois qu'ils ont été ouverts."
   },
   "signature": {
     "bold": "Gras",

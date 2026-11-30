@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTheme } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, ChevronsUpDown, CircleUserRound, ImageOff, Tags } from 'lucide-react-native';
+import { ArrowLeft, ArrowRight, ChevronsUpDown, CircleUserRound, Download, ImageOff, Tags } from 'lucide-react-native';
 
 import { SettingsPage } from '@/features/settings/components/SettingsPage';
 import { SWIPE_CHOICES, type SwipeChoice } from '@/features/threads/threadActions';
@@ -47,6 +47,8 @@ export default function ReadingSettingsScreen() {
   const setCategoriesEnabled = useSettingsStore((state) => state.setCategoriesEnabled);
   const contactPictures = useSettingsStore((state) => state.contactPictures);
   const setContactPictures = useSettingsStore((state) => state.setContactPictures);
+  const prefetchBodies = useSettingsStore((state) => state.prefetchBodies);
+  const setPrefetchBodies = useSettingsStore((state) => state.setPrefetchBodies);
   const swipeLeft = useSettingsStore((state) => state.swipeLeft);
   const setSwipeLeft = useSettingsStore((state) => state.setSwipeLeft);
   const swipeRight = useSettingsStore((state) => state.swipeRight);
@@ -82,6 +84,14 @@ export default function ReadingSettingsScreen() {
           title={t('settings.loadRemoteImages')}
           leading={<ImageOff size={22} color={colors.primary} />}
           trailing={<Toggle value={loadRemoteImages} onValueChange={setLoadRemoteImages} accessibilityLabel={t('settings.loadRemoteImages')} />}
+        />
+      </FormSection>
+
+      <FormSection footer={t('settings.prefetchBodiesHint')}>
+        <ListRow
+          title={t('settings.prefetchBodies')}
+          leading={<Download size={22} color={colors.primary} />}
+          trailing={<Toggle value={prefetchBodies} onValueChange={setPrefetchBodies} accessibilityLabel={t('settings.prefetchBodies')} />}
         />
       </FormSection>
 

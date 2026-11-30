@@ -1,9 +1,11 @@
-import { memo, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Platform, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import WebView, { type WebViewMessageEvent } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 import { useTheme } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+
+import { withCachedImages } from '@/features/prefetch/imageCache';
 
 import { confirmOpenLink } from '../openLink';
 import { documentFor, PAGE } from '../readerPage';
@@ -131,7 +133,21 @@ function HtmlBodyImpl({ html, allowRemoteContent, background }: HtmlBodyProps) {
   const [height, setHeight] = useState(INITIAL_HEIGHT);
   const [width, setWidth] = useState(0);
   const webViewRef = useRef<ComponentRef<typeof WebView>>(null);
-  const source = useMemo(() => ({ html: documentFor(html, allowRemoteContent, page) }), [html, allowRemoteContent, page]);
+  // Images downloaded in advance go in as data: addresses; reading them from disk takes moments.
+  const [shown, setShown] = useState<{ from: string; html: string } | null>(allowRemoteContent ? null : { from: html, html });
+  useEffect(() => {
+    if (!allowRemoteContent) return setShown({ from: html, html });
+    let active = true;
+    withCachedImages(html)
+      .catch(() => html)
+      .then((inlined) => active && setShown({ from: html, html: inlined }));
+    return () => {
+      active = false;
+    };
+  }, [html, allowRemoteContent]);
+  const ready = shown !== null && shown.from === html;
+  const shownHtml = ready ? shown.html : html;
+  const source = useMemo(() => ({ html: documentFor(shownHtml, allowRemoteContent, page) }), [shownHtml, allowRemoteContent, page]);
 
   const onMessage = (event: WebViewMessageEvent) => {
     const message = event.nativeEvent.data;
@@ -158,7 +174,7 @@ function HtmlBodyImpl({ html, allowRemoteContent, background }: HtmlBodyProps) {
 
   return (
     <View style={[styles.container, { height, backgroundColor: page.background }]} onLayout={onLayout}>
-      {width > 0 ? (
+      {width > 0 && ready ? (
         <WebView
           ref={webViewRef}
           key={`${width}-${dark}`}

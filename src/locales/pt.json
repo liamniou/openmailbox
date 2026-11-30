@@ -343,7 +343,9 @@
     "blockedSenders": "Remetentes bloqueados",
     "blockedSendersHint": "O correio destes remetentes vai para o Lixo. Toque num para o desbloquear; o que já está no Lixo fica lá.",
     "noBlockedSenders": "Nenhum remetente bloqueado. Bloqueie um no menu do endereço numa mensagem.",
-    "unblockConfirm": "Desbloquear {{address}}?"
+    "unblockConfirm": "Desbloquear {{address}}?",
+    "prefetchBodies": "Descarregar mensagens antecipadamente",
+    "prefetchBodiesHint": "As mensagens mais recentes e as do topo da lista são descarregadas em segundo plano e abrem de imediato, sem ser marcadas como lidas. Com as imagens remotas ativas, as suas imagens também são descarregadas por Wi-Fi e guardadas um mês, o que indica aos remetentes que rastreiam o correio que foi aberto."
   },
   "signature": {
     "bold": "Negrito",

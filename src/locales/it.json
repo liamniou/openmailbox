@@ -343,7 +343,9 @@
     "blockedSenders": "Mittenti bloccati",
     "blockedSendersHint": "La posta di questi mittenti va nel Cestino. Tocca un mittente per sbloccarlo; ciò che è già nel Cestino ci resta.",
     "noBlockedSenders": "Nessun mittente bloccato. Bloccane uno dal menu del suo indirizzo in un messaggio.",
-    "unblockConfirm": "Sbloccare {{address}}?"
+    "unblockConfirm": "Sbloccare {{address}}?",
+    "prefetchBodies": "Scarica i messaggi in anticipo",
+    "prefetchBodiesHint": "I messaggi più recenti e quelli in cima all'elenco vengono scaricati in background e si aprono subito, senza essere segnati come letti. Con le immagini remote attive, anche le loro immagini vengono scaricate via Wi-Fi e conservate un mese, e i mittenti che tracciano la posta la vedono come aperta."
   },
   "signature": {
     "bold": "Grassetto",

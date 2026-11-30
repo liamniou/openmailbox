@@ -343,7 +343,9 @@
     "blockedSenders": "Mandaires blocats",
     "blockedSendersHint": "Lo corrièr d'aquestes mandaires va a l'escobilhièr. Tocatz-ne un per lo desblocar ; çò qu'es ja a l'escobilhièr i demòra.",
     "noBlockedSenders": "Cap de mandaire blocat. Blocatz-ne un dempuèi lo menú de son adreça dins un messatge.",
-    "unblockConfirm": "Desblocar {{address}} ?"
+    "unblockConfirm": "Desblocar {{address}} ?",
+    "prefetchBodies": "Telecargar los messatges d'avança",
+    "prefetchBodiesHint": "Los messatges mai recents e los del cap de la lista son telecargats en rèireplan e se dobrisson sul pic, sens èsser marcats coma legits. Amb los imatges distants, sos imatges son tanben telecargats en Wi-Fi e gardats un mes, çò que ditz als mandaires que seguisson lors mandadís que son estats dobèrts."
   },
   "signature": {
     "bold": "Gras",
