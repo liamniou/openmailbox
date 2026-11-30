@@ -31,6 +31,38 @@
 
 ---
 
+## About this fork
+
+This fork of [SoluceTechnologies/openmailbox](https://github.com/SoluceTechnologies/openmailbox) adds:
+
+- **Folders behind More**: each account lists its standard folders first, at one level; other folders
+  and labels sit behind a More row that shows their unread count
+- **Account color** washed over each conversation in All Inboxes, instead of a dot
+- **Pinned conversations** at the top of the lists (Pin in the conversation menu)
+- **Blocked senders**: Block Sender in the menu of an address sends their mail, past and new, to Trash;
+  Settings > Blocked Senders lists them
+- **Accounts kept out of All Inboxes** (account settings > Show in All Inboxes)
+- **Messages downloaded in advance**, and their images over Wi-Fi when remote images are on
+  (Settings > Reading)
+- **New mail notifications on iOS through app refresh**: iOS runs the processing task Expo schedules
+  mostly while the phone charges; app refresh runs during the day
+  ([patch](patches/expo-background-task+57.0.22.patch))
+- **A native macOS app** on the same Rust core, in [`macos/`](macos/README.md)
+
+### Install on iOS with AltStore
+
+Add this source in AltStore (Sources > +), then install Open Mailbox from it:
+
+```
+https://github.com/liamniou/openmailbox/releases/latest/download/altstore-source.json
+```
+
+Each push to `main` builds a new unsigned IPA ([workflow](.github/workflows/altstore.yml)), which
+AltStore signs with your Apple ID and offers as an update. To build one locally on a Mac with Xcode
+and CocoaPods: `yarn install`, then `tools/build-ipa.sh` writes `build/ios/OpenMailbox.ipa`.
+
+---
+
 ## Overview
 
 **Open Mailbox** reads and sends your mail by talking directly to your provider's IMAP and SMTP
