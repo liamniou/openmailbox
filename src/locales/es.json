@@ -248,7 +248,9 @@
       "sent": "Enviados",
       "trash": "Papelera"
     },
-    "title": "Buzones"
+    "title": "Buzones",
+    "more": "Más",
+    "less": "Menos"
   },
   "notifications": {
     "newMessages_one": "{{count}} mensaje nuevo",

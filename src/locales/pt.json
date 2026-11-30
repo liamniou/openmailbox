@@ -248,7 +248,9 @@
       "sent": "Enviados",
       "trash": "Lixo"
     },
-    "title": "Caixas de correio"
+    "title": "Caixas de correio",
+    "more": "Mais",
+    "less": "Menos"
   },
   "notifications": {
     "newMessages_one": "{{count}} nova mensagem",

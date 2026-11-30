@@ -28,12 +28,14 @@ describe('mailboxes', () => {
     jest.clearAllMocks();
     queryClient.clear();
     useSyncStore.setState({ statuses: {}, authRequired: {} });
-    useSettingsStore.setState({ accountNames: { 'account-2': 'Personal' }, collapsedIds: [], accountOrder: [] });
+    useSettingsStore.setState({ accountNames: { 'account-2': 'Personal' }, collapsedIds: [], accountOrder: [], expandedMoreIds: [] });
     queryClient.setQueryData(queryKeys.accounts, [ALICE, BOB]);
     queryClient.setQueryData(queryKeys.mailboxes, [
       makeMailbox({ unreadCount: 3 }),
       makeMailbox({ id: 'alice-archive', name: 'Archive', role: MailboxRole.Archive, unreadCount: 0 }),
       makeMailbox({ id: 'alice-clients', name: 'Clients', role: undefined, depth: 1, parentId: 'alice-archive', unreadCount: 2 }),
+      makeMailbox({ id: 'alice-projects', name: 'Projects', role: undefined, unreadCount: 0 }),
+      makeMailbox({ id: 'alice-acme', name: 'Acme', role: undefined, depth: 1, parentId: 'alice-projects', unreadCount: 1 }),
       makeMailbox({ id: 'bob-inbox', accountId: 'account-2', unreadCount: 4 }),
     ]);
   });
@@ -53,25 +55,42 @@ describe('mailboxes', () => {
 
   it('groups the folders of each account under its name', () => {
     renderWithProviders(<MailboxesScreen />);
-    fireEvent.press(screen.getByRole('button', { name: 'Clients' }));
-    expect(mockRouter.push).toHaveBeenLastCalledWith('/mailbox/alice-clients');
+    fireEvent.press(screen.getByRole('button', { name: 'Archive' }));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/mailbox/alice-archive');
 
     fireEvent.press(screen.getAllByRole('button', { expanded: true })[0]);
-    expect(screen.queryByRole('button', { name: 'Clients' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Archive' })).toBeNull();
     expect(useSettingsStore.getState().collapsedIds).toEqual(['account-1']);
   });
 
-  it('folds a folder over its subfolders and keeps it folded', () => {
+  it('keeps the other folders behind More, with their unread count, until it is opened', () => {
     const { unmount } = renderWithProviders(<MailboxesScreen />);
-    fireEvent.press(screen.getByRole('button', { name: 'Archive', expanded: true }));
     expect(screen.queryByRole('button', { name: 'Clients' })).toBeNull();
+    const more = screen.getByRole('button', { name: 'More', expanded: false });
+    expect(more).toHaveTextContent(/3/);
+
+    fireEvent.press(more);
+    fireEvent.press(screen.getByRole('button', { name: 'Clients' }));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/mailbox/alice-clients');
     unmount();
 
     renderWithProviders(<MailboxesScreen />);
-    expect(screen.getByRole('button', { name: 'Archive', expanded: false })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Clients' })).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Archive', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Less', expanded: true })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Clients' })).toBeOnTheScreen();
+  });
+
+  it('folds a folder over its subfolders and keeps it folded', () => {
+    useSettingsStore.setState({ expandedMoreIds: ['account-1'] });
+    const { unmount } = renderWithProviders(<MailboxesScreen />);
+    fireEvent.press(screen.getByRole('button', { name: 'Projects', expanded: true }));
+    expect(screen.queryByRole('button', { name: 'Acme' })).toBeNull();
+    unmount();
+
+    renderWithProviders(<MailboxesScreen />);
+    expect(screen.getByRole('button', { name: 'Projects', expanded: false })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Acme' })).toBeNull();
+    fireEvent.press(screen.getByRole('button', { name: 'Projects', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Acme' })).toBeOnTheScreen();
   });
 
   it('names each account by its account name, else its address, never the sender name', () => {

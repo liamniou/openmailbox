@@ -248,7 +248,9 @@
       "sent": "Verstuurd",
       "trash": "Prullenmand"
     },
-    "title": "Postvakken"
+    "title": "Postvakken",
+    "more": "Meer",
+    "less": "Minder"
   },
   "notifications": {
     "newMessages_one": "{{count}} nieuw bericht",

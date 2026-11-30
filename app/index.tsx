@@ -4,14 +4,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Redirect, Stack, useRouter, useTheme } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, ChevronRight, Inbox, Settings, TriangleAlert } from 'lucide-react-native';
+import { ChevronDown, ChevronRight, Ellipsis, Inbox, Settings, TriangleAlert } from 'lucide-react-native';
 import { MailboxRole, type Account, type Mailbox } from '@openmailbox/mail-core';
 
 import { BottomBar } from '@/components/BottomBar';
 import { accountsQuery, useAccounts, useMailboxes } from '@/core/hooks';
 import { UNIFIED_SCOPE } from '@/core/queryClient';
 import { accountName } from '@/features/accounts/accountName';
-import { mailboxBadge, mailboxIcon, mailboxName, visibleFolders } from '@/features/mailboxes/mailboxPresentation';
+import {
+  hiddenBadge,
+  mailboxBadge,
+  mailboxIcon,
+  mailboxName,
+  mainFolders,
+  moreFolders,
+  visibleMoreFolders,
+} from '@/features/mailboxes/mailboxPresentation';
 import { SearchResults } from '@/features/search/SearchResults';
 import { useSyncLabel } from '@/features/sync/useSyncLabel';
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -28,9 +36,11 @@ interface MailboxRowProps {
   accent?: string;
   expanded?: boolean;
   onToggle?: () => void;
+  /** Indent level; the mailbox's own depth when not given. */
+  depth?: number;
 }
 
-function MailboxRow({ mailbox, title, accent, expanded, onToggle }: MailboxRowProps) {
+function MailboxRow({ mailbox, title, accent, expanded, onToggle, depth = mailbox.depth }: MailboxRowProps) {
   const router = useRouter();
   const { colors } = useTheme();
   const Icon = mailboxIcon(mailbox);
@@ -50,7 +60,7 @@ function MailboxRow({ mailbox, title, accent, expanded, onToggle }: MailboxRowPr
       }
       onPress={mailbox.selectable ? () => router.push(`/mailbox/${mailbox.id}`) : undefined}
       leading={
-        <View style={{ paddingLeft: Math.min(mailbox.depth, 3) * 18 }}>
+        <View style={{ paddingLeft: Math.min(depth, 3) * 18 }}>
           <Icon size={22} color={mailbox.selectable ? (accent ?? colors.primary) : colors.textTertiary} />
         </View>
       }
@@ -64,7 +74,12 @@ function AccountSection({ account, name, mailboxes }: { account: Account; name: 
   const { colors } = useTheme();
   const collapsedIds = useSettingsStore((state) => state.collapsedIds);
   const toggleCollapsed = useSettingsStore((state) => state.toggleCollapsed);
-  const folders = useMemo(() => visibleFolders(mailboxes, collapsedIds), [mailboxes, collapsedIds]);
+  const moreExpanded = useSettingsStore((state) => state.expandedMoreIds.includes(account.id));
+  const toggleMore = useSettingsStore((state) => state.toggleMore);
+  const main = useMemo(() => mainFolders(mailboxes), [mailboxes]);
+  const more = useMemo(() => moreFolders(mailboxes), [mailboxes]);
+  const shownMore = useMemo(() => (moreExpanded ? visibleMoreFolders(more, collapsedIds) : []), [more, moreExpanded, collapsedIds]);
+  const MoreChevron = moreExpanded ? ChevronDown : ChevronRight;
   const authRequired = useSyncStore((state) => state.authRequired[account.id] === true);
   const collapsed = collapsedIds.includes(account.id);
   const Chevron = collapsed ? ChevronRight : ChevronDown;
@@ -101,11 +116,26 @@ function AccountSection({ account, name, mailboxes }: { account: Account; name: 
         </Typography>
       ) : (
         <FormSection>
-          {folders.map(({ mailbox, parent }) => (
+          {main.map((mailbox) => (
+            <MailboxRow key={mailbox.id} mailbox={mailbox} title={mailboxName(mailbox, t)} depth={0} />
+          ))}
+          {more.length > 0 ? (
+            <ListRow
+              title={moreExpanded ? t('mailboxes.less') : t('mailboxes.more')}
+              detail={moreExpanded ? undefined : hiddenBadge(more)}
+              chevron={false}
+              accessibilityState={{ expanded: moreExpanded }}
+              leading={<Ellipsis size={22} color={colors.textSecondary} />}
+              trailing={<MoreChevron size={18} color={colors.textSecondary} />}
+              onPress={() => toggleMore(account.id)}
+            />
+          ) : null}
+          {shownMore.map(({ mailbox, parent, depth }) => (
             <MailboxRow
               key={mailbox.id}
               mailbox={mailbox}
               title={mailboxName(mailbox, t)}
+              depth={depth + 1}
               expanded={parent ? !collapsedIds.includes(mailbox.id) : undefined}
               onToggle={parent ? () => toggleCollapsed(mailbox.id) : undefined}
             />

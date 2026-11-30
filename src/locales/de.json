@@ -248,7 +248,9 @@
       "sent": "Gesendet",
       "trash": "Papierkorb"
     },
-    "title": "Postfächer"
+    "title": "Postfächer",
+    "more": "Mehr",
+    "less": "Weniger"
   },
   "notifications": {
     "newMessages_one": "{{count}} neue Nachricht",

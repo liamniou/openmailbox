@@ -248,7 +248,9 @@
       "sent": "Envoyés",
       "trash": "Corbeille"
     },
-    "title": "Boîtes aux lettres"
+    "title": "Boîtes aux lettres",
+    "more": "Plus",
+    "less": "Moins"
   },
   "notifications": {
     "newMessages_one": "{{count}} nouveau message",

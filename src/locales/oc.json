@@ -248,7 +248,9 @@
       "sent": "Mandats",
       "trash": "Escobilhièr"
     },
-    "title": "Bóstias de letras"
+    "title": "Bóstias de letras",
+    "more": "Mai",
+    "less": "Mens"
   },
   "notifications": {
     "newMessages_one": "{{count}} messatge novèl",

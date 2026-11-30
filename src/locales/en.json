@@ -248,7 +248,9 @@
       "sent": "Sent",
       "trash": "Trash"
     },
-    "title": "Mailboxes"
+    "title": "Mailboxes",
+    "more": "More",
+    "less": "Less"
   },
   "notifications": {
     "newMessages_one": "{{count}} new message",

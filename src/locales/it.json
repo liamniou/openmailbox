@@ -248,7 +248,9 @@
       "sent": "Inviata",
       "trash": "Cestino"
     },
-    "title": "Caselle"
+    "title": "Caselle",
+    "more": "Altro",
+    "less": "Meno"
   },
   "notifications": {
     "newMessages_one": "{{count}} nuovo messaggio",

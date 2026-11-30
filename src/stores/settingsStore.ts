@@ -67,6 +67,16 @@ interface SettingsState {
   inviteEvents: Record<string, string>;
   swipeLeft: SwipeChoice;
   swipeRight: SwipeChoice;
+  /** Accounts whose other folders, behind "More", are shown. */
+  expandedMoreIds: string[];
+  /** Pinned conversations, by thread id; kept on this device only. */
+  pinnedThreadIds: string[];
+  /** Senders whose mail goes to Trash, lowercased; kept on this device only. */
+  blockedSenders: string[];
+  /** Accounts whose mail stays out of All Inboxes; their own folders still show it. */
+  hiddenAccountIds: string[];
+  /** Download the messages at the top of the lists (and their images when allowed) in advance. */
+  prefetchBodies: boolean;
   setThemePreference: (preference: ThemePreference) => void;
   setLanguage: (language: AppLanguage) => void;
   setTimeFormat: (timeFormat: TimeFormat) => void;
@@ -93,7 +103,16 @@ interface SettingsState {
   setInviteEvent: (uid: string, eventId: string | null) => void;
   setSwipeLeft: (choice: SwipeChoice) => void;
   setSwipeRight: (choice: SwipeChoice) => void;
+  toggleMore: (accountId: string) => void;
+  setPinned: (threadIds: string[], pinned: boolean) => void;
+  setBlocked: (sender: string, blocked: boolean) => void;
+  setAccountHidden: (accountId: string, hidden: boolean) => void;
+  setPrefetchBodies: (enabled: boolean) => void;
 }
+
+const toggled = (list: string[], id: string, on: boolean) => (on ? [...new Set([...list, id])] : list.filter((item) => item !== id));
+
+export const normalizeSender = (email: string) => email.trim().toLowerCase();
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
@@ -123,6 +142,11 @@ export const useSettingsStore = create<SettingsState>()(
       inviteEvents: {},
       swipeLeft: 'archive',
       swipeRight: 'read',
+      expandedMoreIds: [],
+      pinnedThreadIds: [],
+      blockedSenders: [],
+      hiddenAccountIds: [],
+      prefetchBodies: true,
       setThemePreference: (themePreference) => set({ themePreference }),
       setLanguage: (language) => set({ language }),
       setTimeFormat: (timeFormat) => set({ timeFormat }),
@@ -138,6 +162,17 @@ export const useSettingsStore = create<SettingsState>()(
       setFilterCriteria: (criteria) => set(({ filterCriteria }) => ({ filterCriteria: { ...filterCriteria, ...criteria } })),
       setSwipeLeft: (swipeLeft) => set({ swipeLeft }),
       setSwipeRight: (swipeRight) => set({ swipeRight }),
+      toggleMore: (accountId) =>
+        set(({ expandedMoreIds }) => ({ expandedMoreIds: toggled(expandedMoreIds, accountId, !expandedMoreIds.includes(accountId)) })),
+      setPinned: (threadIds, pinned) =>
+        set(({ pinnedThreadIds }) => ({
+          pinnedThreadIds: threadIds.reduce((list, threadId) => toggled(list, threadId, pinned), pinnedThreadIds),
+        })),
+      setBlocked: (sender, blocked) =>
+        set(({ blockedSenders }) => ({ blockedSenders: toggled(blockedSenders, normalizeSender(sender), blocked) })),
+      setAccountHidden: (accountId, hidden) =>
+        set(({ hiddenAccountIds }) => ({ hiddenAccountIds: toggled(hiddenAccountIds, accountId, hidden) })),
+      setPrefetchBodies: (prefetchBodies) => set({ prefetchBodies }),
       setInviteAnswer: (uid, sequence, partstat, at) =>
         set(({ inviteAnswers }) => ({ inviteAnswers: { ...inviteAnswers, [uid]: { sequence, partstat, at } } })),
       setInviteEvent: (uid, eventId) =>
@@ -175,13 +210,15 @@ export const useSettingsStore = create<SettingsState>()(
           identities: withIdentities(identities, accountId, (identities[accountId] ?? []).filter((identity) => identity.id !== identityId)),
         })),
       forgetAccount: (accountId) =>
-        set(({ signatures, accountNames, identities, silencedAccountIds, collapsedIds, accountOrder, filterCriteria }) => ({
+        set(({ signatures, accountNames, identities, silencedAccountIds, collapsedIds, accountOrder, filterCriteria, expandedMoreIds, hiddenAccountIds }) => ({
           signatures: withSignature(signatures, accountId, null),
           accountNames: withText(accountNames, accountId, ''),
           identities: withIdentities(identities, accountId, []),
           silencedAccountIds: silencedAccountIds.filter((silenced) => silenced !== accountId),
           collapsedIds: collapsedIds.filter((collapsed) => collapsed !== accountId),
           accountOrder: accountOrder.filter((ordered) => ordered !== accountId),
+          expandedMoreIds: expandedMoreIds.filter((expanded) => expanded !== accountId),
+          hiddenAccountIds: hiddenAccountIds.filter((hidden) => hidden !== accountId),
           filterCriteria: {
             ...filterCriteria,
             excludedAccountIds: filterCriteria.excludedAccountIds.filter((excluded) => excluded !== accountId),
@@ -228,6 +265,11 @@ export const useSettingsStore = create<SettingsState>()(
         inviteEvents,
         swipeLeft,
         swipeRight,
+        expandedMoreIds,
+        pinnedThreadIds,
+        blockedSenders,
+        hiddenAccountIds,
+        prefetchBodies,
       }) => ({
         themePreference,
         language,
@@ -254,6 +296,11 @@ export const useSettingsStore = create<SettingsState>()(
         inviteEvents,
         swipeLeft,
         swipeRight,
+        expandedMoreIds,
+        pinnedThreadIds,
+        blockedSenders,
+        hiddenAccountIds,
+        prefetchBodies,
       }),
     },
   ),
