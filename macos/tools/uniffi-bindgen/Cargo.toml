@@ -1,0 +1,12 @@
+[package]
+name = "uniffi-bindgen"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Kept out of the core workspace so that ../core stays as upstream has it.
+[workspace]
+
+[dependencies]
+# Must match the uniffi version locked in ../core/Cargo.lock.
+uniffi = { version = "=0.31.2", features = ["cli"] }

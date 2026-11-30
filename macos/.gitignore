@@ -1,0 +1,8 @@
+# Build output (scripts/build-core.sh, scripts/build-app.sh, swift build)
+/build/
+/.build/
+/.swiftpm/
+# Generated from ../core by scripts/build-core.sh
+/Frameworks/
+/Sources/MailCore/mail_ffi.swift
+/tools/uniffi-bindgen/target/

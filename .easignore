@@ -62,3 +62,6 @@ core/target/
 modules/mail-core/android/build/
 modules/mail-core/android/.cxx/
 modules/mail-core/build/
+
+# The macOS app, built apart from the mobile app (macos/README.md)
+macos/

@@ -15,6 +15,7 @@
     "node_modules",
     "dist",
     "core",
+    "macos",
     "modules/mail-core/android",
     "modules/mail-core/ios"
   ]

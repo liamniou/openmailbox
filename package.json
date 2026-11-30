@@ -106,6 +106,7 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/core/",
+      "<rootDir>/macos/",
       "<rootDir>/android/",
       "<rootDir>/ios/",
       "<rootDir>/__tests__/helpers/"
