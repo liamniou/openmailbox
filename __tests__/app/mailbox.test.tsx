@@ -38,7 +38,7 @@ describe('thread list', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockParams = { id: 'unified' };
-    useSettingsStore.setState({ inboxFilter: 'primary', categorySeenAt: {}, filterEnabled: false, filterCriteria: DEFAULT_FILTER_CRITERIA, categoriesEnabled: true });
+    useSettingsStore.setState({ inboxFilter: 'primary', categorySeenAt: {}, filterEnabled: false, filterCriteria: DEFAULT_FILTER_CRITERIA, categoriesEnabled: true, pinnedThreadIds: [], hiddenAccountIds: [] });
     queryClient.clear();
     queryClient.setQueryData(queryKeys.accounts, [makeAccount()]);
     queryClient.setQueryData(queryKeys.mailboxes, [makeMailbox({ unreadCount: 1 })]);
@@ -51,6 +51,23 @@ describe('thread list', () => {
     expect(screen.getByText('1 unread')).toBeOnTheScreen();
     expect(await screen.findByText('Facture disponible')).toBeOnTheScreen();
     expect(screen.getByText('Lancement du projet Atlas')).toBeOnTheScreen();
+  });
+
+  it('lists pinned conversations first', async () => {
+    useSettingsStore.setState({ pinnedThreadIds: ['thread-2'] });
+    renderWithProviders(<MailboxScreen />);
+    await screen.findByText('Facture disponible');
+    const subjects = screen.getAllByText(/^(Facture disponible|Lancement du projet Atlas)$/).map((text) => text.props.children);
+    expect(subjects).toEqual(['Facture disponible', 'Lancement du projet Atlas']);
+    expect(screen.getAllByTestId('pinned')).toHaveLength(1);
+  });
+
+  it('leaves accounts hidden from All Inboxes out of it', async () => {
+    queryClient.setQueryData(queryKeys.accounts, [makeAccount(), makeAccount({ id: 'account-2', email: 'bob@example.org' })]);
+    useSettingsStore.setState({ hiddenAccountIds: ['account-2'] });
+    renderWithProviders(<MailboxScreen />);
+    await screen.findByText('Facture disponible');
+    expect(core.listThreads).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ accountIds: ['account-1'] }), expect.anything(), undefined, expect.anything());
   });
 
   it('filters from the bottom pill and opens the filters sheet', async () => {

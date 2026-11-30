@@ -436,7 +436,10 @@
     "unreadCount_many": "{{count}} непрочитанных",
     "unreadCount_one": "{{count}} непрочитанное",
     "unreadCount_other": "{{count}} непрочитанных",
-    "noRecipients": "Нет получателей"
+    "noRecipients": "Нет получателей",
+    "pin": "Закрепить",
+    "unpin": "Открепить",
+    "pinned": "Закреплено"
   },
   "undo": {
     "archived": "В архиве",

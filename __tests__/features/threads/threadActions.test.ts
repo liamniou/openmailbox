@@ -1,6 +1,6 @@
 import { MailboxRole } from '@openmailbox/mail-core';
 
-import { availableThreadActions, type ThreadActionContext } from '@/features/threads/threadActions';
+import { availableThreadActions, pinnedFirst, withPinAction, type ThreadActionContext } from '@/features/threads/threadActions';
 
 const EVERY_FOLDER = new Set([MailboxRole.Inbox, MailboxRole.Archive, MailboxRole.Junk, MailboxRole.Trash, MailboxRole.Sent]);
 
@@ -53,5 +53,16 @@ describe('thread actions', () => {
   it('does not offer junk for sent mail and drafts', () => {
     expect(actions({ role: MailboxRole.Sent })).not.toContain('junk');
     expect(actions({ role: MailboxRole.Drafts })).not.toContain('junk');
+  });
+
+  it('offers to pin or unpin next to the flag', () => {
+    expect(withPinAction(['reply', 'flag', 'move'], false)).toEqual(['reply', 'flag', 'pin', 'move']);
+    expect(withPinAction(['reply', 'unflag'], true)).toEqual(['reply', 'unflag', 'unpin']);
+  });
+
+  it('lists pinned conversations first, each group in its order', () => {
+    const threads = ['a', 'b', 'c', 'd'].map((threadId) => ({ threadId }));
+    expect(pinnedFirst(threads, ['c', 'a']).map(({ threadId }) => threadId)).toEqual(['a', 'c', 'b', 'd']);
+    expect(pinnedFirst(threads, [])).toBe(threads);
   });
 });

@@ -420,7 +420,10 @@
     "unread": "No leído",
     "unreadCount_one": "{{count}} sin leer",
     "unreadCount_other": "{{count}} sin leer",
-    "noRecipients": "Sin destinatarios"
+    "noRecipients": "Sin destinatarios",
+    "pin": "Fijar",
+    "unpin": "Dejar de fijar",
+    "pinned": "Fijado"
   },
   "undo": {
     "archived": "Archivado",

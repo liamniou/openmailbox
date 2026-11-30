@@ -25,7 +25,7 @@ import { SwipeableThreadRow } from '@/features/threads/components/SwipeableThrea
 import { ThreadActionSheet } from '@/features/threads/components/ThreadActionSheet';
 import { ThreadPreview } from '@/features/threads/components/ThreadPreview';
 import { SelectionToolbar, useSelectionActions, type MarkAction } from '@/features/threads/components/SelectionToolbar';
-import { THREAD_ACTION_PRESENTATION } from '@/features/threads/threadActions';
+import { pinnedFirst, THREAD_ACTION_PRESENTATION } from '@/features/threads/threadActions';
 import { FilterPill } from '@/features/threads/components/FilterPill';
 import { coreFilter, unifiedAccountIds, filterSummary } from '@/features/threads/threadFilter';
 import { useThreadActions } from '@/features/threads/useThreadActions';
@@ -224,7 +224,8 @@ export default function MailboxScreen() {
     : [unified || !account ? null : accountName(account, accountNames), unreadCount > 0 ? t('threads.unreadCount', { count: unreadCount }) : null, syncLabel]
     .filter(Boolean)
     .join(' · ');
-  const data = threads.data ?? [];
+  const pinnedThreadIds = useSettingsStore((state) => state.pinnedThreadIds);
+  const data = useMemo(() => pinnedFirst(threads.data ?? [], pinnedThreadIds), [threads.data, pinnedThreadIds]);
   const allSelected = selection.active && everySelected(selection.selected, data);
   const toggleAll = () => {
     markKept(data.map((thread) => thread.threadId));

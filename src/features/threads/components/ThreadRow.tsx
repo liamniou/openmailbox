@@ -2,10 +2,11 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Flag, Paperclip, Reply } from 'lucide-react-native';
+import { ChevronRight, Flag, Paperclip, Pin, Reply } from 'lucide-react-native';
 import type { ThreadSummary } from '@openmailbox/mail-core';
 
 import { ContactAvatar } from '@/features/avatars/ContactAvatar';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { Checkbox, Typography } from '@/ui/components';
 import { displayName } from '@/utils/addresses';
 import { formatListDate } from '@/utils/dates';
@@ -30,11 +31,12 @@ function ThreadRowImpl({ thread, accountAccent, onOpen, onLongPress, selected, s
     ? recipients.map(displayName).filter(Boolean).join(', ') || t('threads.noRecipients')
     : displayName(sender) || t('threads.unknownSender');
   const unread = thread.unreadCount > 0;
+  const pinned = useSettingsStore((state) => state.pinnedThreadIds.includes(thread.threadId));
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[unread ? t('threads.unread') : null, thread.latest.isAnswered ? t('threads.replied') : null, senderName, thread.latest.subject, formatListDate(thread.lastReceivedAt)].filter(Boolean).join(', ')}
+      accessibilityLabel={[pinned ? t('threads.pinned') : null, unread ? t('threads.unread') : null, thread.latest.isAnswered ? t('threads.replied') : null, senderName, thread.latest.subject, formatListDate(thread.lastReceivedAt)].filter(Boolean).join(', ')}
       onPress={() => onOpen(thread)}
       onLongPress={
         onLongPress
@@ -83,6 +85,11 @@ function ThreadRowImpl({ thread, accountAccent, onOpen, onLongPress, selected, s
           </Typography>
           {thread.hasAttachment ? <Paperclip size={13} color={colors.textTertiary} /> : null}
           {thread.isFlagged ? <Flag size={13} color={colors.warning} fill={colors.warning} /> : null}
+          {pinned ? (
+            <View testID="pinned">
+              <Pin size={13} color={colors.textSecondary} />
+            </View>
+          ) : null}
         </View>
         <Typography numberOfLines={2} style={[styles.preview, { color: colors.textSecondary }]}>
           {thread.latest.preview ?? ''}

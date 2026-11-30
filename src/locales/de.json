@@ -420,7 +420,10 @@
     "unread": "Ungelesen",
     "unreadCount_one": "{{count}} ungelesen",
     "unreadCount_other": "{{count}} ungelesen",
-    "noRecipients": "Keine Empfänger"
+    "noRecipients": "Keine Empfänger",
+    "pin": "Anheften",
+    "unpin": "Loslösen",
+    "pinned": "Angeheftet"
   },
   "undo": {
     "archived": "Archiviert",

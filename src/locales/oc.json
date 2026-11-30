@@ -420,7 +420,10 @@
     "unread": "Pas legit",
     "unreadCount_one": "{{count}} pas legit",
     "unreadCount_other": "{{count}} pas legits",
-    "noRecipients": "Pas cap de destinatari"
+    "noRecipients": "Pas cap de destinatari",
+    "pin": "Espinglar",
+    "unpin": "Desespinglar",
+    "pinned": "Espinglat"
   },
   "undo": {
     "archived": "Archivat",

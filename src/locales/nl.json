@@ -420,7 +420,10 @@
     "unread": "Ongelezen",
     "unreadCount_one": "{{count}} ongelezen",
     "unreadCount_other": "{{count}} ongelezen",
-    "noRecipients": "Geen ontvangers"
+    "noRecipients": "Geen ontvangers",
+    "pin": "Vastzetten",
+    "unpin": "Losmaken",
+    "pinned": "Vastgezet"
   },
   "undo": {
     "archived": "Gearchiveerd",

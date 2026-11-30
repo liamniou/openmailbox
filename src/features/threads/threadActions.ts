@@ -7,6 +7,8 @@ import {
   Inbox,
   Mail,
   MailOpen,
+  Pin,
+  PinOff,
   Printer,
   Reply,
   ReplyAll,
@@ -30,6 +32,8 @@ export type ThreadActionId =
   | 'delete'
   | 'flag'
   | 'unflag'
+  | 'pin'
+  | 'unpin'
   | 'markRead'
   | 'markUnread'
   | 'move'
@@ -105,6 +109,20 @@ export function swipeAction(choice: SwipeChoice, thread: ThreadSummary, canArchi
   }
 }
 
+/** Pinned conversations first, each group in its original order. */
+export function pinnedFirst<T extends Pick<ThreadSummary, 'threadId'>>(threads: T[], pinnedThreadIds: string[]): T[] {
+  if (pinnedThreadIds.length === 0) return threads;
+  const pinned = new Set(pinnedThreadIds);
+  return [...threads.filter((thread) => pinned.has(thread.threadId)), ...threads.filter((thread) => !pinned.has(thread.threadId))];
+}
+
+/** Adds Pin or Unpin after the flag action. */
+export function withPinAction(actions: ThreadActionId[], pinned: boolean): ThreadActionId[] {
+  const after = actions.findIndex((action) => action === 'flag' || action === 'unflag');
+  const at = after === -1 ? actions.length : after + 1;
+  return [...actions.slice(0, at), pinned ? 'unpin' : 'pin', ...actions.slice(at)];
+}
+
 export function deletesForGood(context: ThreadActionContext): boolean {
   return context.role === MailboxRole.Trash || !context.accountRoles.has(MailboxRole.Trash);
 }
@@ -120,6 +138,8 @@ export const THREAD_ACTION_PRESENTATION: Record<
   delete: { label: 'threads.delete', Icon: Trash2, symbol: 'trash', destructive: true },
   flag: { label: 'threads.flag', Icon: Flag, symbol: 'flag' },
   unflag: { label: 'threads.unflag', Icon: FlagOff, symbol: 'flag.slash' },
+  pin: { label: 'threads.pin', Icon: Pin, symbol: 'pin' },
+  unpin: { label: 'threads.unpin', Icon: PinOff, symbol: 'pin.slash' },
   markRead: { label: 'threads.markRead', Icon: MailOpen, symbol: 'envelope.open' },
   markUnread: { label: 'threads.markUnread', Icon: Mail, symbol: 'envelope.badge' },
   move: { label: 'threads.move', Icon: FolderInput, symbol: 'folder' },

@@ -11,7 +11,7 @@ import { mailboxName } from '@/features/mailboxes/mailboxPresentation';
 import { printThread } from '@/features/reader/printThread';
 
 import { deleteThreadsForever, moveWithUndo } from './moves';
-import { availableThreadActions, deletesForGood, indexMailboxes, threadActionContext, type ThreadActionId } from './threadActions';
+import { availableThreadActions, deletesForGood, indexMailboxes, threadActionContext, withPinAction, type ThreadActionId } from './threadActions';
 
 export function useThreadActions(onMove?: (thread: ThreadSummary) => void, onCategorize?: (thread: ThreadSummary) => void) {
   const router = useRouter();
@@ -20,13 +20,14 @@ export function useThreadActions(onMove?: (thread: ThreadSummary) => void, onCat
   const index = useMemo(() => indexMailboxes(mailboxes), [mailboxes]);
 
   const categoriesEnabled = useSettingsStore((state) => state.categoriesEnabled);
+  const pinnedThreadIds = useSettingsStore((state) => state.pinnedThreadIds);
 
   const actionsFor = useCallback(
     (thread: ThreadSummary) => {
-      const actions = availableThreadActions(threadActionContext(thread, index));
+      const actions = withPinAction(availableThreadActions(threadActionContext(thread, index)), pinnedThreadIds.includes(thread.threadId));
       return categoriesEnabled ? actions : actions.filter((action) => action !== 'categorize');
     },
-    [index, categoriesEnabled],
+    [index, categoriesEnabled, pinnedThreadIds],
   );
 
   const run = useCallback(
@@ -48,6 +49,9 @@ export function useThreadActions(onMove?: (thread: ThreadSummary) => void, onCat
           case 'flag':
           case 'unflag':
             return setThreadFlagged(thread, action === 'flag');
+          case 'pin':
+          case 'unpin':
+            return useSettingsStore.getState().setPinned([thread.threadId], action === 'pin');
           case 'markRead':
           case 'markUnread':
             return setThreadRead(thread, action === 'markRead');
